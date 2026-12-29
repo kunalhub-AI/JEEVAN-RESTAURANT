@@ -17,6 +17,7 @@ import {
   QrCode,
 } from "lucide-react";
 import { useApp } from "@/context/AppContext";
+import { withBasePath } from "@/lib/assetPath";
 import menuData from "@/data/menu.json";
 
 export function HeroSection() {
@@ -258,7 +259,7 @@ export function HeroSection() {
                 className="absolute inset-x-6 sm:inset-x-10 top-6 bottom-10 rounded-[28px] overflow-hidden border border-gold-500/45 shadow-[0_30px_80px_rgba(0,0,0,0.65)] bg-forest-900"
               >
                 <img
-                  src="/images/maharashtrian-thali.webp"
+                  src={withBasePath("/images/maharashtrian-thali.webp")}
                   alt="Maharashtrian Thali at Jeevan Restaurant"
                   className="h-full w-full object-cover scale-105 transition-transform duration-700 hover:scale-110"
                 />
@@ -295,7 +296,7 @@ export function HeroSection() {
               >
                 <div className="h-24 sm:h-32 overflow-hidden">
                   <img
-                    src="/images/paneer-kadhai.webp"
+                    src={withBasePath("/images/paneer-kadhai.webp")}
                     alt="Spl. Punjabi Paneer Dishes"
                     className="h-full w-full object-cover"
                   />
@@ -326,7 +327,7 @@ export function HeroSection() {
               >
                 <div className="h-24 sm:h-32 overflow-hidden">
                   <img
-                    src="/images/paneer-chilli.webp"
+                    src={withBasePath("/images/paneer-chilli.webp")}
                     alt="Chinese Starters"
                     className="h-full w-full object-cover"
                   />

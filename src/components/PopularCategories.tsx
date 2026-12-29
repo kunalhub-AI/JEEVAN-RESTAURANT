@@ -4,6 +4,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { useApp } from "@/context/AppContext";
+import { withBasePath } from "@/lib/assetPath";
 
 interface PopularCategoriesProps {
   onSelectCategory: (categoryId: string) => void;
@@ -85,7 +86,7 @@ export function PopularCategories({ onSelectCategory }: PopularCategoriesProps) 
             >
               <div className="relative h-44 w-full overflow-hidden">
                 <img
-                  src={CATEGORY_IMAGES[cat.id] || "/images/paneer-kadhai.webp"}
+                  src={withBasePath(CATEGORY_IMAGES[cat.id] || "/images/paneer-kadhai.webp")}
                   alt={cat.en}
                   loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"

@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 import path from "path";
 
+const isGitHubPages = process.env.GITHUB_PAGES === "true";
+const pagesBasePath = "/JEEVAN-RESTAURANT";
+
 const LEGACY_JPG_TO_WEBP: Array<[string, string]> = [
   ["punjabi-paneer.jpg", "paneer-kadhai.webp"],
   ["paneer-butter-masala.jpg", "paneer-butter-masala.webp"],
@@ -18,6 +21,16 @@ const LEGACY_JPG_TO_WEBP: Array<[string, string]> = [
 ];
 
 const nextConfig: NextConfig = {
+  ...(isGitHubPages
+    ? {
+        output: "export" as const,
+        basePath: pagesBasePath,
+        trailingSlash: true,
+        env: {
+          NEXT_PUBLIC_BASE_PATH: pagesBasePath,
+        },
+      }
+    : {}),
   images: {
     unoptimized: true,
   },
@@ -32,12 +45,16 @@ const nextConfig: NextConfig = {
     }
     return config;
   },
-  async rewrites() {
-    return LEGACY_JPG_TO_WEBP.map(([oldJpg, newWebp]) => ({
-      source: `/images/${oldJpg}`,
-      destination: `/images/${newWebp}`,
-    }));
-  },
+  ...(!isGitHubPages
+    ? {
+        async rewrites() {
+          return LEGACY_JPG_TO_WEBP.map(([oldJpg, newWebp]) => ({
+            source: `/images/${oldJpg}`,
+            destination: `/images/${newWebp}`,
+          }));
+        },
+      }
+    : {}),
 };
 
 export default nextConfig;

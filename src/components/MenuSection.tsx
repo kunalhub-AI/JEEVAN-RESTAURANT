@@ -19,6 +19,7 @@ import {
 import { useApp } from "@/context/AppContext";
 import { getDishMedia } from "@/data/dishMedia";
 import { DishPhotoFrame } from "./DishPhotoFrame";
+import { withBasePath } from "@/lib/assetPath";
 import type { MenuItem, MenuCategory } from "@/data/menuTypes";
 
 interface MenuSectionProps {
@@ -359,7 +360,7 @@ export function MenuSection({
                   >
                     {media.image ? (
                       <img
-                        src={media.image}
+                        src={withBasePath(media.image)}
                         alt={item.en}
                         className="h-11 w-14 rounded-xl object-cover"
                       />

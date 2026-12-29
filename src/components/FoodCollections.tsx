@@ -19,6 +19,7 @@ import {
 import { useApp } from "@/context/AppContext";
 import { getDishMedia } from "@/data/dishMedia";
 import { DishPhotoFrame } from "./DishPhotoFrame";
+import { withBasePath } from "@/lib/assetPath";
 import type { MenuCategory, MenuItem } from "@/data/menuTypes";
 
 interface FoodCollectionsProps {
@@ -543,7 +544,7 @@ export function FoodCollections({ onSelectCategory }: FoodCollectionsProps) {
                 className="group relative aspect-[16/10] overflow-hidden rounded-2xl border border-gold-500/25 bg-forest-950 shadow-md"
               >
                 <img
-                  src={photo.src}
+                  src={withBasePath(photo.src)}
                   alt={photo.labelEn}
                   loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"

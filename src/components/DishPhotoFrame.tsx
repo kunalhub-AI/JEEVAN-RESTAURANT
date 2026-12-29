@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import { UtensilsCrossed, Maximize2, Coffee } from "lucide-react";
 import type { DishMediaInfo } from "@/data/dishMedia";
 import type { Language } from "@/data/menuTypes";
+import { withBasePath } from "@/lib/assetPath";
 
 interface DishPhotoFrameProps {
   media: DishMediaInfo;
@@ -37,7 +38,7 @@ export function DishPhotoFrame({
         className={`relative ${aspectClass} w-full overflow-hidden bg-forest-950`}
       >
         <img
-          src={media.image}
+          src={withBasePath(media.image)}
           alt={media.alt}
           decoding="async"
           onError={() => setImgError(true)}

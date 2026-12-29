@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   Phone,
@@ -214,12 +215,12 @@ export function ContactSection() {
         <div className="mt-14 pt-8 border-t border-gold-500/20 flex flex-col sm:flex-row items-center justify-between gap-4">
           <JeevanLogo light />
           <div className="flex flex-wrap items-center justify-center gap-4 text-xs text-cream-200/70">
-            <a href="/about" className="hover:text-gold-300">About</a>
-            <a href="/menu" className="hover:text-gold-300">Menu</a>
-            <a href="/reservations" className="hover:text-gold-300">Reservations</a>
-            <a href="/track" className="hover:text-gold-300">Track Order</a>
-            <a href="/privacy-policy" className="hover:text-gold-300">Privacy Policy</a>
-            <a href="/terms" className="hover:text-gold-300">Terms &amp; Conditions</a>
+            <Link href="/about" className="hover:text-gold-300">About</Link>
+            <Link href="/menu" className="hover:text-gold-300">Menu</Link>
+            <Link href="/reservations" className="hover:text-gold-300">Reservations</Link>
+            <Link href="/track" className="hover:text-gold-300">Track Order</Link>
+            <Link href="/privacy-policy" className="hover:text-gold-300">Privacy Policy</Link>
+            <Link href="/terms" className="hover:text-gold-300">Terms &amp; Conditions</Link>
           </div>
           <p className="text-xs text-cream-200/65 text-center">
             © {new Date().getFullYear()} {restaurant.nameEn}.

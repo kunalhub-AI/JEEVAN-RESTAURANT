@@ -1,4 +1,4 @@
-name: CI — Customer Website
+name: Deploy Customer Website to GitHub Pages
 
 on:
   push:
@@ -9,9 +9,15 @@ on:
 
 permissions:
   contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 jobs:
-  build-customer-site:
+  build-and-check:
     name: Typecheck & Build Customer Website (Next.js)
     runs-on: ubuntu-latest
     steps:
@@ -31,7 +37,45 @@ jobs:
       - name: TypeScript typecheck
         run: npx tsc --noEmit
 
-      - name: Production build
+      - name: Verify full Next.js server build (with API routes)
         env:
           NEXT_TELEMETRY_DISABLED: "1"
         run: npm run build
+
+      - name: Export static Customer Website for GitHub Pages
+        if: github.event_name != 'pull_request'
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+          GITHUB_PAGES: "true"
+        run: |
+          rm -rf .next out
+          mkdir -p /tmp/jeevan-server-only
+          mv src/app/api /tmp/jeevan-server-only/api
+          mv src/middleware.ts /tmp/jeevan-server-only/middleware.ts
+          npm run build
+          mv /tmp/jeevan-server-only/api src/app/api
+          mv /tmp/jeevan-server-only/middleware.ts src/middleware.ts
+          touch out/.nojekyll
+
+      - name: Setup Pages
+        if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+  deploy:
+    name: Deploy to GitHub Pages
+    if: github.event_name != 'pull_request'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build-and-check
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

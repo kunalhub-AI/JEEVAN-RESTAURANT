@@ -18,6 +18,7 @@ import { ContactSection } from "@/components/ContactSection";
 import { CartDrawer } from "@/components/CartDrawer";
 import { FloatingUtilities } from "@/components/FloatingUtilities";
 import { useApp } from "@/context/AppContext";
+import { withBasePath } from "@/lib/assetPath";
 
 type GalleryCategory =
   | "all"
@@ -304,7 +305,7 @@ export default function GalleryPage() {
                   className="group relative break-inside-avoid overflow-hidden rounded-3xl border border-gold-500/25 bg-forest-950 shadow-md hover:shadow-2xl transition-shadow cursor-pointer"
                 >
                   <img
-                    src={item.src}
+                    src={withBasePath(item.src)}
                     alt={item.titleEn}
                     loading="lazy"
                     className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105"
@@ -375,7 +376,7 @@ export default function GalleryPage() {
               className="max-w-4xl w-full text-center"
             >
               <img
-                src={currentItem.src}
+                src={withBasePath(currentItem.src)}
                 alt={currentItem.titleEn}
                 className="mx-auto max-h-[75vh] w-auto rounded-2xl border border-gold-500/40 shadow-2xl object-contain"
               />
