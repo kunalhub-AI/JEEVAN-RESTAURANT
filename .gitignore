@@ -18,4 +18,5 @@ rms-android/.idea/
 rms-android/app/src/main/assets/public/
 rms-android/app/src/main/assets/capacitor.config.json
 rms-android/app/src/main/assets/capacitor.plugins.json
+rms-web/public/images/
 .DS_Store

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getDb } from "@/server/db";
+import { getMenuOverlay } from "@/server/supabase";
 
 /**
  * Shared Centralized Product Catalog Endpoint for Android App & Web Client.
@@ -25,9 +26,16 @@ export async function GET(req: Request) {
     )
     .all() as Array<Record<string, unknown>>;
 
+  const overlay = await getMenuOverlay();
+
   const products = rows.map((p) => {
-    const img = (p.image_url as string | null) || null;
-    const disp = (p.display_image_url as string | null) || img;
+    const live = overlay?.get(String(p.id));
+    const img = live?.imageUrl || (p.image_url as string | null) || null;
+    const disp = img || (p.display_image_url as string | null) || null;
+    const price = live ? live.price : p.price;
+    const priceDisplay = live ? live.priceDisplay : p.price_display;
+    const available =
+      (live ? live.available : Boolean(p.available)) && Number(p.stock_qty) > 0;
     return {
       productCode: p.product_code,
       itemId: p.id,
@@ -36,17 +44,21 @@ export async function GET(req: Request) {
       categoryMr: p.category_mr,
       en: p.en,
       mr: p.mr,
-      price: p.price,
-      priceDisplay: p.price_display,
+      price,
+      priceDisplay,
       portion: p.portion,
       dietary: p.dietary,
-      available: Boolean(p.available) && Number(p.stock_qty) > 0,
+      available,
       stockQty: p.stock_qty,
       slug: p.slug,
       expectedFilename: p.expected_filename,
       imageUrl: img,
       displayImageUrl: disp,
-      absoluteImageUrl: disp ? `${origin}${disp}` : null,
+      absoluteImageUrl: disp
+        ? /^https?:\/\//.test(disp)
+          ? disp
+          : `${origin}${disp}`
+        : null,
       sha256: p.image_sha256,
     };
   });
@@ -63,6 +75,7 @@ export async function GET(req: Request) {
         openingHours: settings.opening_hours || "",
       },
       totalProducts: products.length,
+      supabaseConnected: Boolean(overlay),
       verifiedUniqueImages: products.filter((x) => Boolean(x.imageUrl)).length,
       products,
     },

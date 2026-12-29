@@ -129,7 +129,7 @@ export function AdminAuthPages() {
       email: email.trim().toLowerCase(),
       password,
       options: {
-        emailRedirectTo: window.location.origin,
+        emailRedirectTo: `${window.location.origin}${window.location.pathname}`,
         data: {
           full_name: fullName.trim(),
           restaurant_name: restaurantName.trim(),
@@ -164,7 +164,7 @@ export function AdminAuthPages() {
 
     const { error } = await supabase.auth.resetPasswordForEmail(
       email.trim().toLowerCase(),
-      { redirectTo: `${window.location.origin}/#type=recovery` }
+      { redirectTo: `${window.location.origin}${window.location.pathname}#type=recovery` }
     );
     setBusy(false);
     if (error) {

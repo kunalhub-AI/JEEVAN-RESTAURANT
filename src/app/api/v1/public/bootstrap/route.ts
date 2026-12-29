@@ -92,6 +92,7 @@ export async function GET(req: Request) {
   }
 
   return NextResponse.json({
+    supabaseConnected: Boolean(overlay),
     settings,
     categories,
     offers: activeOffers,

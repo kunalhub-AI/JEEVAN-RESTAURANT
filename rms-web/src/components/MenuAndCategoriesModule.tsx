@@ -317,9 +317,13 @@ export function MenuAndCategoriesModule({ mode }: { mode: "menu" | "categories" 
                     src={
                       m.image_url
                         ? String(m.image_url)
-                        : `${import.meta.env.VITE_SITE_URL || "http://localhost:3000"}${String(m.display_image_path)}`
+                        : `${import.meta.env.VITE_SITE_URL ? `${String(import.meta.env.VITE_SITE_URL).replace(/\/+$/, "")}/` : import.meta.env.BASE_URL}${String(m.display_image_path).replace(/^\/+/, "")}`
                     }
                     alt={String(m.name)}
+                    loading="lazy"
+                    onError={(e) => {
+                      e.currentTarget.style.display = "none";
+                    }}
                     className="h-full w-full object-cover"
                   />
                 ) : (
