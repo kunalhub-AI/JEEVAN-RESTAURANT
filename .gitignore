@@ -6,8 +6,8 @@ build/
 .env.*
 !.env.example
 *.tsbuildinfo
-data/
-backups/
+/data/
+/backups/
 *.db
 *.sqlite
 *.log

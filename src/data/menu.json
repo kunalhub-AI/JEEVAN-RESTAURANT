@@ -1,0 +1,385 @@
+{
+  "restaurant": {
+    "nameEn": "JEEVAN RESTAURANT",
+    "nameMr": "जीवन रेस्टॉरंट",
+    "phoneDisplay": "093594 81210",
+    "phoneTel": "+919359481210",
+    "whatsappInternational": "919359481210"
+  },
+  "categories": [
+    {
+      "id": "spl-punjabi-dishes",
+      "en": "SPL. PUNJABI DISHES",
+      "mr": "स्पे. पंजाबी डिशेस",
+      "descriptionEn": "Signature chef-crafted paneer, veg, kaju & mushroom specialties",
+      "descriptionMr": "खास पनीर, व्हेज, काजू आणि मशरूम स्पेशल पंजाबी डिशेस",
+      "featured": true,
+      "items": [
+        { "id": "spl-punjabi-1", "en": "JEEVAN SPECIAL", "mr": "जीवन स्पेशल", "price": 160, "priceDisplay": "160" },
+        { "id": "spl-punjabi-2", "en": "PANEER KADHAI", "mr": "पनीर कढई", "price": 150, "priceDisplay": "150" },
+        { "id": "spl-punjabi-3", "en": "PANEER PALAK", "mr": "पनीर पालक", "price": 150, "priceDisplay": "150" },
+        { "id": "spl-punjabi-4", "en": "PANEER GREEN PEASE", "mr": "पनीर ग्रीन पीस", "price": 140, "priceDisplay": "140" },
+        { "id": "spl-punjabi-5", "en": "PANEER MASHROOM MASALA", "mr": "पनीर मशरूम मसाला", "price": 155, "priceDisplay": "155" },
+        { "id": "spl-punjabi-6", "en": "PANEER MASALA", "mr": "पनीर मसाला", "price": 150, "priceDisplay": "150" },
+        { "id": "spl-punjabi-7", "en": "PANEER KOFTA", "mr": "पनीर कोफ्ता", "price": 160, "priceDisplay": "160" },
+        { "id": "spl-punjabi-8", "en": "PANEER LASOONI", "mr": "पनीर लसूनी", "price": 155, "priceDisplay": "155" },
+        { "id": "spl-punjabi-9", "en": "PANEER MAKHNWALA", "mr": "पनीर माखनवाला", "price": 150, "priceDisplay": "150" },
+        { "id": "spl-punjabi-10", "en": "PANEER BHURJI", "mr": "पनीर भुर्जी", "price": 150, "priceDisplay": "150" },
+        { "id": "spl-punjabi-11", "en": "PANEER PATIYALA", "mr": "पनीर पटियाला", "price": 180, "priceDisplay": "180" },
+        { "id": "spl-punjabi-12", "en": "PANEER MARATHA", "mr": "पनीर मराठा", "price": 170, "priceDisplay": "170" },
+        { "id": "spl-punjabi-13", "en": "PANEER KOLAHAPURI", "mr": "पनीर कोल्हापुरी", "price": 160, "priceDisplay": "160" },
+        { "id": "spl-punjabi-14", "en": "PANEER SANDWICH MASALA", "mr": "पनीर सँडविच मसाला", "price": 180, "priceDisplay": "180" },
+        { "id": "spl-punjabi-15", "en": "PANEER ANGARA", "mr": "पनीर अंगारा", "price": 200, "priceDisplay": "200" },
+        { "id": "spl-punjabi-16", "en": "PANEER BUTTER MASALA", "mr": "पनीर बटर मसाला", "price": 150, "priceDisplay": "150" },
+        { "id": "spl-punjabi-17", "en": "PANEER TIKKA MASALA", "mr": "पनीर टिक्का मसाला", "price": 160, "priceDisplay": "160" },
+        { "id": "spl-punjabi-18", "en": "PANEER KAJU MASALA", "mr": "पनीर काजू मसाला", "price": 170, "priceDisplay": "170" },
+        { "id": "spl-punjabi-19", "en": "PANEER PASANDA", "mr": "पनीर पसंदा", "price": 170, "priceDisplay": "170" },
+        { "id": "spl-punjabi-20", "en": "PANEER LABABDAR", "mr": "पनीर लबाबदार", "price": 160, "priceDisplay": "160" },
+        { "id": "spl-punjabi-21", "en": "PANEER KHAZANA", "mr": "पनीर खजाना", "price": 180, "priceDisplay": "180" },
+        { "id": "spl-punjabi-22", "en": "PANEER DO PAYAZA", "mr": "पनीर दो प्याजा", "price": 180, "priceDisplay": "180" },
+        { "id": "spl-punjabi-23", "en": "PANEER CHATPATA MASALA", "mr": "पनीर चटपटा मसाला", "price": 170, "priceDisplay": "170" },
+        { "id": "spl-punjabi-24", "en": "PANEER KABAB MASALA", "mr": "पनीर कबाब मसाला", "price": 160, "priceDisplay": "160" },
+        { "id": "spl-punjabi-25", "en": "PANEER SULTANI", "mr": "पनीर सुलतानी", "price": 200, "priceDisplay": "200" },
+        { "id": "spl-punjabi-26", "en": "PANEER BANJARA", "mr": "पनीर बंजारा", "price": 160, "priceDisplay": "160" },
+        { "id": "spl-punjabi-27", "en": "PANEER TAWA", "mr": "पनीर तवा", "price": 200, "priceDisplay": "200" },
+        { "id": "spl-punjabi-28", "en": "PANEER CHOLE", "mr": "पनीर छोले", "price": 150, "priceDisplay": "150" },
+        { "id": "spl-punjabi-29", "en": "VEG KHAZANA", "mr": "व्हेज खजाना", "price": 180, "priceDisplay": "180" },
+        { "id": "spl-punjabi-30", "en": "VEG TAWA", "mr": "व्हेज तवाव", "price": 160, "priceDisplay": "160" },
+        { "id": "spl-punjabi-31", "en": "VEG KOLAHAPURI", "mr": "व्हेज कोल्हापुरी", "price": 140, "priceDisplay": "140" },
+        { "id": "spl-punjabi-32", "en": "VEG HAYDRABADI", "mr": "व्हेज हैद्राबादी", "price": 140, "priceDisplay": "140" },
+        { "id": "spl-punjabi-33", "en": "VEG MARATHA", "mr": "व्हेज मराठा", "price": 140, "priceDisplay": "140" },
+        { "id": "spl-punjabi-34", "en": "VEG TIRANGA", "mr": "व्हेज तिरंगा", "price": 170, "priceDisplay": "170" },
+        { "id": "spl-punjabi-35", "en": "VEG KOFTA MASALA", "mr": "व्हेज कोफ्ता मसाला", "price": 160, "priceDisplay": "160" },
+        { "id": "spl-punjabi-36", "en": "VEG MAKHNWALA", "mr": "व्हेज माखनवाला", "price": 150, "priceDisplay": "150" },
+        { "id": "spl-punjabi-37", "en": "VEG PATIYALA", "mr": "व्हेज पटियाला", "price": 180, "priceDisplay": "180" },
+        { "id": "spl-punjabi-38", "en": "VEG ANDA CURRY", "mr": "व्हेज अंडाकरी", "price": 180, "priceDisplay": "180" },
+        { "id": "spl-punjabi-39", "en": "VEG TUFANI", "mr": "व्हेज तुफानी", "price": 200, "priceDisplay": "200" },
+        { "id": "spl-punjabi-40", "en": "VEG BHUNA", "mr": "व्हेज भुना", "price": 140, "priceDisplay": "140" },
+        { "id": "spl-punjabi-41", "en": "VEG KADAI", "mr": "व्हेज कढई", "price": 150, "priceDisplay": "150" },
+        { "id": "spl-punjabi-42", "en": "VEG KHIMA", "mr": "व्हेज खिमा", "price": 140, "priceDisplay": "140" },
+        { "id": "spl-punjabi-43", "en": "VEG HANGAMA", "mr": "व्हेज हंगामा", "price": 160, "priceDisplay": "160" },
+        { "id": "spl-punjabi-44", "en": "VEG HARIYALI", "mr": "व्हेज हरियाली", "price": 190, "priceDisplay": "190" },
+        { "id": "spl-punjabi-45", "en": "KAJU CURRY", "mr": "काजू करी", "price": 150, "priceDisplay": "150" },
+        { "id": "spl-punjabi-46", "en": "KAJU MASALA", "mr": "काजू मसाला", "price": 150, "priceDisplay": "150" },
+        { "id": "spl-punjabi-47", "en": "KAJU MASHROOM MASALA", "mr": "काजू मशरूम मसाला", "price": 160, "priceDisplay": "160" },
+        { "id": "spl-punjabi-48", "en": "MASHROOM TIKKA MASALA", "mr": "मशरूम टिक्का मसाला", "price": 160, "priceDisplay": "160" },
+        { "id": "spl-punjabi-49", "en": "MASHROOM MASALA", "mr": "मशरूम मसाला", "price": 150, "priceDisplay": "150" },
+        { "id": "spl-punjabi-50", "en": "MASHROOM TAWA", "mr": "मशरूम तवा", "price": 160, "priceDisplay": "160" },
+        { "id": "spl-punjabi-51", "en": "MASHROOM KADAI", "mr": "मशरूम कढई", "price": 160, "priceDisplay": "160" },
+        { "id": "spl-punjabi-52", "en": "MUSHROOM DO PYAZA", "mr": "मशरूम दो प्याजा", "price": 200, "priceDisplay": "200" },
+        { "id": "spl-punjabi-53", "en": "SABJI LASOONI", "mr": "सब्जी लसूनी", "price": 150, "priceDisplay": "150" },
+        { "id": "spl-punjabi-54", "en": "PALAK LASOONI", "mr": "पालक लसूनी", "price": 140, "priceDisplay": "140" },
+        { "id": "spl-punjabi-55", "en": "VEG KABAB MASALA", "mr": "व्हेज कबाब मसाला", "price": 170, "priceDisplay": "170" },
+        { "id": "spl-punjabi-56", "en": "MASUR KABAB MASALA", "mr": "मसूर कबाब मसाला", "price": 160, "priceDisplay": "160" },
+        { "id": "spl-punjabi-57", "en": "HARA BHARA KABAB MASALA", "mr": "हरा भरा कबाब मसाला", "price": 160, "priceDisplay": "160" }
+      ]
+    },
+    {
+      "id": "punjabi-dishes",
+      "en": "PUNJABI DISHES",
+      "mr": "पंजाबी डिशेस",
+      "descriptionEn": "Classic North Indian curries simmered in aromatic spices",
+      "descriptionMr": "पारंपारिक आणि चवदार पंजाबी भाज्या",
+      "featured": true,
+      "items": [
+        { "id": "punjabi-1", "en": "RAJMA MASALA", "mr": "राजमा मसाला", "price": 130, "priceDisplay": "130" },
+        { "id": "punjabi-2", "en": "SHEV BHAJI", "mr": "शेवभाजी", "price": 120, "priceDisplay": "120" },
+        { "id": "punjabi-3", "en": "ALOO MUTTER", "mr": "आलू मटर", "price": 130, "priceDisplay": "130" },
+        { "id": "punjabi-4", "en": "ALOO JEERA", "mr": "आलू जीरा", "price": 110, "priceDisplay": "110" },
+        { "id": "punjabi-5", "en": "CHANA MASALA", "mr": "चना मसाला", "price": 130, "priceDisplay": "130" },
+        { "id": "punjabi-6", "en": "SOYABEEN MASALA", "mr": "सोयाबीन मसाला", "price": 130, "priceDisplay": "130" },
+        { "id": "punjabi-7", "en": "SOYABEEN DRY", "mr": "सोयाबीन ड्राय", "price": 120, "priceDisplay": "120" },
+        { "id": "punjabi-8", "en": "PLAIN PALAK", "mr": "प्लेन पालक", "price": 120, "priceDisplay": "120" },
+        { "id": "punjabi-9", "en": "GREEN PEASE MASALA", "mr": "ग्रीन पीस मसाला", "price": 130, "priceDisplay": "130" },
+        { "id": "punjabi-10", "en": "DUM ALOO PANJABI", "mr": "दम आलू पंजाबी", "price": 150, "priceDisplay": "150" },
+        { "id": "punjabi-11", "en": "SOYABEEN MUTTER", "mr": "सोयाबीन मटर", "price": 130, "priceDisplay": "130" },
+        { "id": "punjabi-12", "en": "SHEV TOMATO", "mr": "शेव टोमॅटो", "price": 120, "priceDisplay": "120" },
+        { "id": "punjabi-13", "en": "ALOO PALAK", "mr": "आलू पालक", "price": 130, "priceDisplay": "130" },
+        { "id": "punjabi-14", "en": "MIX VEG", "mr": "मिक्स व्हेज", "price": 130, "priceDisplay": "130" },
+        { "id": "punjabi-15", "en": "DUM ALOO HAYDRABADI", "mr": "दम आलू हैद्राबादी", "price": 140, "priceDisplay": "140" },
+        { "id": "punjabi-16", "en": "METHI MUTTER MASALA", "mr": "मेथी मटर मसाला", "price": 150, "priceDisplay": "150" },
+        { "id": "punjabi-17", "en": "METHI MUTTER MALAI", "mr": "मेथी मटर मलाई", "price": 150, "priceDisplay": "150" },
+        { "id": "punjabi-18", "en": "MALAI KOFTA", "mr": "मलाई कोफ्ता", "price": 150, "priceDisplay": "150" }
+      ]
+    },
+    {
+      "id": "maharashtrian-dishes",
+      "en": "MAHARASHTRIAN DISHES",
+      "mr": "महाराष्ट्रीयन डीशेस",
+      "descriptionEn": "Authentic homestyle Maharashtrian flavours & traditional plates",
+      "descriptionMr": "अस्सल घरगुती चवीच्या महाराष्ट्रीयन भाज्या आणि ताट",
+      "featured": true,
+      "items": [
+        { "id": "maha-1", "en": "MATKI USAL", "mr": "मटकी उसळ", "price": 110, "priceDisplay": "110" },
+        { "id": "maha-2", "en": "METHI MASALA", "mr": "मेथी मसाला", "price": 130, "priceDisplay": "130" },
+        { "id": "maha-3", "en": "MATKI FRY", "mr": "मटकी फ्राय", "price": 130, "priceDisplay": "130" },
+        { "id": "maha-4", "en": "MATKI MASALA", "mr": "मटकी मसाला", "price": 130, "priceDisplay": "130" },
+        { "id": "maha-5", "en": "PITHLA", "mr": "पिठल", "price": 110, "priceDisplay": "110" },
+        { "id": "maha-6", "en": "PITHLA BHAKRI TAT", "mr": "पिठल भाकरी ताट", "price": 150, "priceDisplay": "150" },
+        { "id": "maha-7", "en": "MASWADI PLATE", "mr": "मासवडी प्लेट", "price": 120, "priceDisplay": "120" },
+        { "id": "maha-8", "en": "MASWADI TAT", "mr": "मासवडी ताट", "price": 180, "priceDisplay": "180" },
+        { "id": "maha-9", "en": "BHENDI FRY", "mr": "भेंडी फ्राय", "price": 130, "priceDisplay": "130" },
+        { "id": "maha-10", "en": "BAIGAN MASALA", "mr": "बैंगन मसाला", "price": 130, "priceDisplay": "130" },
+        { "id": "maha-11", "en": "BAIGAN BHARTA", "mr": "बैंगन भरता", "price": 130, "priceDisplay": "130" },
+        { "id": "maha-12", "en": "BHENDI MASALA", "mr": "भेंडी मसाला", "price": 130, "priceDisplay": "130" },
+        { "id": "maha-13", "en": "TOMATO BHARTA", "mr": "टोमॅटो भरता", "price": 120, "priceDisplay": "120" },
+        { "id": "maha-14", "en": "AKkHA MASUR", "mr": "अख्खा मसूर", "price": 130, "priceDisplay": "130" },
+        { "id": "maha-15", "en": "METHI LASSONI", "mr": "मेथी लसूणी", "price": 130, "priceDisplay": "130" },
+        { "id": "maha-16", "en": "KHARDA", "mr": "खरडा", "price": 30, "priceDisplay": "30" }
+      ]
+    },
+    {
+      "id": "thali",
+      "en": "THALI",
+      "mr": "थाळी",
+      "descriptionEn": "Complete royal vegetarian thalis served fresh",
+      "descriptionMr": "संपूर्ण आणि रुचकर शाकाहारी थाळी",
+      "featured": true,
+      "items": [
+        { "id": "thali-1", "en": "MAHARASHTRIAN THALI", "mr": "महाराष्ट्रीयन थाळी", "price": 200, "priceDisplay": "200" },
+        { "id": "thali-2", "en": "PANJABI THALI", "mr": "पंजाबी थाळी", "price": 200, "priceDisplay": "200" }
+      ]
+    },
+    {
+      "id": "roti",
+      "en": "ROTI",
+      "mr": "रोटी",
+      "descriptionEn": "Freshly baked tandoori rotis, bhakri, chapati & naan",
+      "descriptionMr": "गरमागरम रोटी, चपाती, भाकरी आणि नान",
+      "items": [
+        { "id": "roti-1", "en": "ROTI", "mr": "रोटी", "price": 12, "priceDisplay": "12" },
+        { "id": "roti-2", "en": "GHEU ROTI", "mr": "गेहू रोटी", "price": 15, "priceDisplay": "15" },
+        { "id": "roti-3", "en": "BUTTER ROTI", "mr": "बटर रोटी", "price": 18, "priceDisplay": "18" },
+        { "id": "roti-4", "en": "GHEU BUTTER ROTI", "mr": "गेहू बटर रोटी", "price": 20, "priceDisplay": "20" },
+        { "id": "roti-5", "en": "PURI PLATE", "mr": "पुरी प्लेट", "price": 50, "priceDisplay": "50" },
+        { "id": "roti-6", "en": "BHATORA", "mr": "भटोरा", "price": 30, "priceDisplay": "30" },
+        { "id": "roti-7", "en": "CHAPATI", "mr": "चपाती", "price": 15, "priceDisplay": "15" },
+        { "id": "roti-8", "en": "BUTTER CHAPATI", "mr": "बटर चपाती", "price": 20, "priceDisplay": "20" },
+        { "id": "roti-9", "en": "BUTTER BHAKRI", "mr": "बटर भाकरी", "price": 25, "priceDisplay": "25" },
+        { "id": "roti-10", "en": "BHAKRI", "mr": "भाकरी", "price": 20, "priceDisplay": "20" },
+        { "id": "roti-11", "en": "GARLIC NAN", "mr": "गार्लिक नान", "price": 55, "priceDisplay": "55" },
+        { "id": "roti-12", "en": "BUTTER NAN", "mr": "बटर नान", "price": 45, "priceDisplay": "45" },
+        { "id": "roti-13", "en": "KULCHA", "mr": "कुलचा", "price": 45, "priceDisplay": "45" }
+      ]
+    },
+    {
+      "id": "paratha",
+      "en": "PARATHA",
+      "mr": "पराठा",
+      "descriptionEn": "Stuffed golden parathas cooked with butter",
+      "descriptionMr": "गरमागरम आणि चविष्ट पराठे",
+      "items": [
+        { "id": "paratha-1", "en": "BUTTER PARATHA", "mr": "बटर पराठा", "price": 50, "priceDisplay": "50" },
+        { "id": "paratha-2", "en": "ALOO PARATHA", "mr": "आलू पराठा", "price": 80, "priceDisplay": "80" },
+        { "id": "paratha-3", "en": "PANEER PARATHA", "mr": "पनीर पराठा", "price": 90, "priceDisplay": "90" },
+        { "id": "paratha-4", "en": "GOBI PARATHA", "mr": "गोबी पराठा", "price": 70, "priceDisplay": "70" },
+        { "id": "paratha-5", "en": "VEG PARATHA", "mr": "व्हेज पराठा", "price": 80, "priceDisplay": "80" }
+      ]
+    },
+    {
+      "id": "dal",
+      "en": "DAL",
+      "mr": "दाल",
+      "descriptionEn": "Slow-simmered lentils tempered with ghee & spices",
+      "descriptionMr": "खमंग फोडणीची स्वादिष्ट डाळ",
+      "items": [
+        { "id": "dal-1", "en": "DAL FRY", "mr": "डाळ फ्राय", "price": 100, "priceDisplay": "100" },
+        { "id": "dal-2", "en": "DAL TADKA", "mr": "डाळ तडका", "price": 120, "priceDisplay": "120" },
+        { "id": "dal-3", "en": "DAL JEERA", "mr": "डाळ जिरा", "price": 110, "priceDisplay": "110" },
+        { "id": "dal-4", "en": "DAL BUTTER", "mr": "डाळ बटर", "price": 130, "priceDisplay": "130" }
+      ]
+    },
+    {
+      "id": "rice",
+      "en": "RICE",
+      "mr": "राईस",
+      "descriptionEn": "Fragrant basmati rice, biryanis, pulav & khichdi",
+      "descriptionMr": "सुवासिक बासमती राईस, पुलाव, बिर्याणी आणि खिचडी",
+      "items": [
+        { "id": "rice-1", "en": "STEAM RICE FULL", "mr": "स्टीम राईस", "price": 90, "priceDisplay": "90", "portion": "FULL" },
+        { "id": "rice-2", "en": "STEAM RICE HALF", "mr": "हाफ स्टीम राईस", "price": 60, "priceDisplay": "60", "portion": "HALF" },
+        { "id": "rice-3", "en": "JEERA RICE FULL", "mr": "जिरा राईस फुल", "price": 100, "priceDisplay": "100", "portion": "FULL" },
+        { "id": "rice-4", "en": "JEERA RICE HALF", "mr": "जिरा राईस हाफ", "price": 70, "priceDisplay": "70", "portion": "HALF" },
+        { "id": "rice-5", "en": "MATAR RICE", "mr": "मटर राईस", "price": 130, "priceDisplay": "130" },
+        { "id": "rice-6", "en": "KASHMIRI PULAV", "mr": "काश्मिरी राईस", "price": 170, "priceDisplay": "170" },
+        { "id": "rice-7", "en": "VEG PULAV", "mr": "व्हेज पुलाव", "price": 150, "priceDisplay": "150" },
+        { "id": "rice-8", "en": "PANEER BIRYANI", "mr": "पनीर बिर्याणी", "price": 170, "priceDisplay": "170" },
+        { "id": "rice-9", "en": "VEG BRYANI", "mr": "व्हेज बिर्याणी", "price": 160, "priceDisplay": "160" },
+        { "id": "rice-10", "en": "MASALA RICE", "mr": "मसाला राईस", "price": 140, "priceDisplay": "140" },
+        { "id": "rice-11", "en": "DAL KAHICHDI", "mr": "दाल खिचडी", "price": 130, "priceDisplay": "130" },
+        { "id": "rice-12", "en": "CURD RICE", "mr": "कर्ड राईस", "price": 120, "priceDisplay": "120" },
+        { "id": "rice-13", "en": "PALAK KAHICHDI", "mr": "पालक खिचडी", "price": 140, "priceDisplay": "140" }
+      ]
+    },
+    {
+      "id": "chinese-starter",
+      "en": "CHINESE STARTER",
+      "mr": "चायनीज स्टार्टर",
+      "descriptionEn": "Wok-tossed crispy Indo-Chinese appetizers",
+      "descriptionMr": "चटपटीत आणि क्रिस्पी चायनीज स्टार्टर",
+      "featured": true,
+      "items": [
+        { "id": "chinese-1", "en": "PANEER CHILLI", "mr": "पनीर चिली", "price": 150, "priceDisplay": "150" },
+        { "id": "chinese-2", "en": "PANEER CRISPY", "mr": "पनीर क्रिस्पी", "price": 200, "priceDisplay": "200" },
+        { "id": "chinese-3", "en": "PANEER HOT PAN", "mr": "पनीर हॉट पॅन", "price": 200, "priceDisplay": "200" },
+        { "id": "chinese-4", "en": "PANEER 65", "mr": "पनीर 65", "price": 180, "priceDisplay": "180" },
+        { "id": "chinese-5", "en": "PANEER MANCHURIAN", "mr": "पनीर मंचुरियन", "price": 180, "priceDisplay": "180" },
+        { "id": "chinese-6", "en": "VEG CRISPY", "mr": "व्हेज क्रिस्पी", "price": 180, "priceDisplay": "180" },
+        { "id": "chinese-7", "en": "VEG MANCHURIAN", "mr": "व्हेज मंचुरियन", "price": 150, "priceDisplay": "150" },
+        { "id": "chinese-8", "en": "VEG 65", "mr": "व्हेज 65", "price": 160, "priceDisplay": "160", "verificationNote": "Minor ink smudge on first Devanagari glyph in printed card; clearly व्हेज 65" },
+        { "id": "chinese-9", "en": "MASHROOM HOT PAN", "mr": "मशरूम हॉट पॅन", "price": 200, "priceDisplay": "200" },
+        { "id": "chinese-10", "en": "SOYABEEN CHILLI", "mr": "सोयाबीन चिली", "price": 145, "priceDisplay": "145" },
+        { "id": "chinese-11", "en": "MASHROOM CHILLI", "mr": "मशरूम चिली", "price": 170, "priceDisplay": "170" }
+      ]
+    },
+    {
+      "id": "noodles-and-rice",
+      "en": "NOODLES AND RICE",
+      "mr": "नूडल्स आणि राईस",
+      "descriptionEn": "Steaming hakka noodles & schezwan fried rice",
+      "descriptionMr": "हक्का नूडल्स आणि शेझवान फ्राईड राईस",
+      "items": [
+        { "id": "noodles-1", "en": "VEG HAKKA NOODLES", "mr": "व्हेज हक्का नूडल्स", "price": 150, "priceDisplay": "150" },
+        { "id": "noodles-2", "en": "VEG SHEZWAN NOODLES", "mr": "व्हेज शेझवान नूडल्स", "price": 170, "priceDisplay": "170" },
+        { "id": "noodles-3", "en": "VEG MUSHROOM NOODLES", "mr": "व्हेज मशरूम नूडल्स", "price": 170, "priceDisplay": "170" },
+        { "id": "noodles-4", "en": "VEG SHEZWAN RICE", "mr": "व्हेज शेझवान राईस", "price": 170, "priceDisplay": "170" },
+        { "id": "noodles-5", "en": "VEG TRIPLE SCHEZ. RICE", "mr": "व्हेज ट्रिपल शेझवान राईस", "price": 190, "priceDisplay": "190" },
+        { "id": "noodles-6", "en": "VEG FRIED RICE", "mr": "व्हेज फ्राईड राईस", "price": 150, "priceDisplay": "150" },
+        { "id": "noodles-7", "en": "MUSHROOM FRIED RICE", "mr": "मशरूम फ्राईड राईस", "price": 170, "priceDisplay": "170" }
+      ]
+    },
+    {
+      "id": "maharashtrian-starter",
+      "en": "MAHARASHTRIAN STARTER",
+      "mr": "महाराष्ट्रीयन स्टार्टर",
+      "descriptionEn": "Crispy traditional Maharashtrian vadis & savory starters",
+      "descriptionMr": "खमंग आणि कुरकुरीत महाराष्ट्रीयन स्टार्टर",
+      "items": [
+        { "id": "maha-starter-1", "en": "MIX VADI", "mr": "मिक्स वडी", "price": 120, "priceDisplay": "120" },
+        { "id": "maha-starter-2", "en": "AALU VADI", "mr": "आळू वडी", "price": 110, "priceDisplay": "110" },
+        { "id": "maha-starter-3", "en": "GARLIC FRY", "mr": "गार्लिक फ्राय", "price": 120, "priceDisplay": "120" },
+        { "id": "maha-starter-4", "en": "KOTHAMBIR VADI", "mr": "कोथिंबीर वडी", "price": 110, "priceDisplay": "110" },
+        { "id": "maha-starter-5", "en": "CHANA GARLIC", "mr": "चना गार्लिक", "price": 150, "priceDisplay": "150" },
+        { "id": "maha-starter-6", "en": "CHANA DRY", "mr": "चना ड्राय", "price": 130, "priceDisplay": "130" },
+        { "id": "maha-starter-7", "en": "HARA BHARA KABAB", "mr": "हरा भरा कबाब", "price": 140, "priceDisplay": "140" }
+      ]
+    },
+    {
+      "id": "snacks",
+      "en": "SNACKS",
+      "mr": "स्नॅक्स",
+      "descriptionEn": "Fresh breakfast classics & all-day Maharashtrian snacks",
+      "descriptionMr": "ताजे आणि गरमागरम नाष्टा व स्नॅक्स",
+      "featured": true,
+      "items": [
+        { "id": "snacks-1", "en": "SP. MISAL", "mr": "स्पे. मिसळ", "price": 70, "priceDisplay": "70" },
+        { "id": "snacks-2", "en": "BATATA VADA", "mr": "बटाटा वडा", "price": 40, "priceDisplay": "40" },
+        { "id": "snacks-3", "en": "VADA SAMPLE", "mr": "वडा सँपल", "price": 70, "priceDisplay": "70" },
+        { "id": "snacks-4", "en": "BATATA BHAJI", "mr": "बटाटा भजी", "price": 50, "priceDisplay": "50" },
+        { "id": "snacks-5", "en": "KANDA BHAJI", "mr": "कांदा भजी", "price": 75, "priceDisplay": "75" },
+        { "id": "snacks-6", "en": "PANEER PAKODA", "mr": "पनीर पकोडा", "price": 110, "priceDisplay": "110" },
+        { "id": "snacks-7", "en": "PAV BHAJI", "mr": "पाव भाजी", "price": 90, "priceDisplay": "90" },
+        { "id": "snacks-8", "en": "VEG CUTLET", "mr": "व्हेज कटलेट", "price": 150, "priceDisplay": "150" },
+        { "id": "snacks-9", "en": "GOL BHAJI", "mr": "गोल भजी", "price": 60, "priceDisplay": "60" },
+        { "id": "snacks-10", "en": "CHOLE BHATORA", "mr": "छोले भटोरा", "price": 100, "priceDisplay": "100" },
+        { "id": "snacks-11", "en": "POHA", "mr": "पोहा", "price": 40, "priceDisplay": "40" },
+        { "id": "snacks-12", "en": "UPMA", "mr": "उपमा", "price": 40, "priceDisplay": "40" },
+        { "id": "snacks-13", "en": "PURI BHAJI", "mr": "पुरी भाजी", "price": 100, "priceDisplay": "100" }
+      ]
+    },
+    {
+      "id": "upvas",
+      "en": "UPVAS",
+      "mr": "उपवास",
+      "descriptionEn": "Fasting specials prepared fresh to order",
+      "descriptionMr": "उपवासाचे खास ताजे पदार्थ",
+      "items": [
+        { "id": "upvas-1", "en": "SABUDANA KHICHADI", "mr": "साबुदाणा खिचडी", "price": 80, "priceDisplay": "80" },
+        { "id": "upvas-2", "en": "SABUDANA VADA", "mr": "साबुदाणा वडा", "price": 80, "priceDisplay": "80" },
+        { "id": "upvas-3", "en": "FINGER CHIPS", "mr": "फिंगर चिप्स", "price": 80, "priceDisplay": "80" }
+      ]
+    },
+    {
+      "id": "soup",
+      "en": "SOUP",
+      "mr": "सूप",
+      "descriptionEn": "Warming, freshly brewed vegetarian soups",
+      "descriptionMr": "गरमागरम आणि स्वादिष्ट सूप",
+      "items": [
+        { "id": "soup-1", "en": "TOMATO SOUP", "mr": "टोमॅटो सूप", "price": 80, "priceDisplay": "80" },
+        { "id": "soup-2", "en": "CORN SOUP", "mr": "कॉर्न सूप", "price": 90, "priceDisplay": "90" },
+        { "id": "soup-3", "en": "HOT N SOUR SOUP", "mr": "हॉट आणि सोर सूप", "price": 80, "priceDisplay": "80" },
+        { "id": "soup-4", "en": "MANCHOW SOUP", "mr": "मंचाव सूप", "price": 80, "priceDisplay": "80" }
+      ]
+    },
+    {
+      "id": "raita",
+      "en": "RAITA",
+      "mr": "रायता",
+      "descriptionEn": "Cooling yogurt accompaniments",
+      "descriptionMr": "ताज्या दह्याचा रायता",
+      "items": [
+        { "id": "raita-1", "en": "BUNDI RAITA", "mr": "बुंदी रायता", "price": 70, "priceDisplay": "70" },
+        { "id": "raita-2", "en": "VEG RAITA", "mr": "व्हेज रायता", "price": 40, "priceDisplay": "40" },
+        { "id": "raita-3", "en": "MX FRUIT RAITA", "mr": "मिक्स फ्रुट रायता", "price": 70, "priceDisplay": "70" },
+        { "id": "raita-4", "en": "DHAI PLATE", "mr": "दही प्लेट", "price": 50, "priceDisplay": "50" },
+        { "id": "raita-5", "en": "PINEAPPLE RAITA", "mr": "पायनापल रायता", "price": 75, "priceDisplay": "75" }
+      ]
+    },
+    {
+      "id": "papad",
+      "en": "PAPAD",
+      "mr": "पापड",
+      "descriptionEn": "Crisp roasted, fried & nachni papads",
+      "descriptionMr": "कुरकुरीत रोस्टेड, फ्राय आणि नाचनी पापड",
+      "items": [
+        { "id": "papad-1", "en": "ROSTED PAPAD", "mr": "रोस्टेड पापड", "price": 20, "priceDisplay": "20" },
+        { "id": "papad-2", "en": "FRY PAPAD", "mr": "फ्राय पापड", "price": 25, "priceDisplay": "25" },
+        { "id": "papad-3", "en": "MASALA PAPAD", "mr": "मसाला पापड", "price": 40, "priceDisplay": "40" },
+        { "id": "papad-4", "en": "NACHNI FRY PAPAD", "mr": "नाचनी फ्राय पापड", "price": 35, "priceDisplay": "35" },
+        { "id": "papad-5", "en": "NACHNI MASALA PAPAD", "mr": "नाचनी मसाला पापड", "price": 50, "priceDisplay": "50" }
+      ]
+    },
+    {
+      "id": "sweet",
+      "en": "SWEET",
+      "mr": "स्वीट",
+      "descriptionEn": "Traditional Indian desserts",
+      "descriptionMr": "गोड पारंपारिक मिठाई",
+      "items": [
+        { "id": "sweet-1", "en": "RAVA SHEERA", "mr": "रवा शेरा", "price": 60, "priceDisplay": "60" },
+        { "id": "sweet-2", "en": "GULAB JAMUN", "mr": "गुलाब जामुन", "price": 60, "priceDisplay": "60" }
+      ]
+    },
+    {
+      "id": "hot-beverages",
+      "en": "HOT BEVERAGES",
+      "mr": "हॉट ड्रिंक्स",
+      "descriptionEn": "Freshly brewed tea, coffee & hot milk",
+      "descriptionMr": "गरमागरम चहा, कॉफी आणि दूध",
+      "items": [
+        { "id": "hot-1", "en": "SPECIAL TEA", "mr": "स्पे. चहा", "price": 20, "priceDisplay": "20" },
+        { "id": "hot-2", "en": "TEA HALF", "mr": "हाफ चहा", "price": 10, "priceDisplay": "10", "portion": "HALF" },
+        { "id": "hot-3", "en": "MILK", "mr": "दूध", "price": 25, "priceDisplay": "25" },
+        { "id": "hot-4", "en": "COFFEE", "mr": "कॉफी", "price": 25, "priceDisplay": "25" }
+      ]
+    },
+    {
+      "id": "cold-beverages",
+      "en": "COLD BEVERAGES",
+      "mr": "कोल्ड्रिंक्स",
+      "descriptionEn": "Refreshing lassi, buttermilk, lime water & chilled drinks",
+      "descriptionMr": "थंडगार लस्सी, बटर मिल्क, लिंबू पाणी आणि कोल्ड्रिंक्स",
+      "items": [
+        { "id": "cold-1", "en": "BUTTER MILK", "mr": "बटर मिल्क", "price": 25, "priceDisplay": "25" },
+        { "id": "cold-2", "en": "BUTTER MILK MASALA", "mr": "बटर मिल्क मसाला", "price": 35, "priceDisplay": "35" },
+        { "id": "cold-3", "en": "COLD DRINKS 250 ML", "mr": "कोल्ड ड्रिंक्स 250 मिली", "price": null, "priceDisplay": "ON MRP" },
+        { "id": "cold-4", "en": "JEERA SODA", "mr": "जिरा सोडा", "price": null, "priceDisplay": "ON MRP" },
+        { "id": "cold-5", "en": "WATER BOTTLE", "mr": "मिनरल वॉटर", "price": null, "priceDisplay": "ON MRP" },
+        { "id": "cold-6", "en": "FRUTY", "mr": "फ्रूटी", "price": null, "priceDisplay": "ON MRP" },
+        { "id": "cold-7", "en": "LASSI", "mr": "लस्सी", "price": 40, "priceDisplay": "40" },
+        { "id": "cold-8", "en": "LIME WATER", "mr": "लिंबू पाणी", "price": 30, "priceDisplay": "30" }
+      ]
+    }
+  ]
+}
