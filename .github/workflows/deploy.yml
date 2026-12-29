@@ -1,4 +1,4 @@
-name: CI & Deploy GitHub Pages
+name: CI — Customer Website
 
 on:
   push:
@@ -9,16 +9,10 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: false
 
 jobs:
-  verify-customer-site:
-    name: Typecheck Customer Website (Next.js)
+  build-customer-site:
+    name: Typecheck & Build Customer Website (Next.js)
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -37,61 +31,7 @@ jobs:
       - name: TypeScript typecheck
         run: npx tsc --noEmit
 
-  build-pages:
-    name: Build Admin RMS (Supabase SPA) for GitHub Pages
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-          cache: npm
-          cache-dependency-path: rms-web/package-lock.json
-
-      - name: Install rms-web dependencies
-        working-directory: rms-web
-        run: npm ci
-
-      - name: Copy shared dish images for GitHub Pages
-        run: |
-          mkdir -p rms-web/public/images
-          cp -r public/images/*.webp rms-web/public/images/ || true
-
-      - name: Build production Vite bundle
-        working-directory: rms-web
+      - name: Production build
         env:
-          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL || 'https://pcvcxnkbyjsaozoryjdr.supabase.co' }}
-          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_bGihI4zP7rFVe4xiJLgY2w_0LnEZOih' }}
+          NEXT_TELEMETRY_DISABLED: "1"
         run: npm run build
-
-      - name: Prepare SPA fallback and Pages artifact
-        working-directory: rms-web/dist
-        run: |
-          touch .nojekyll
-          cp index.html 404.html
-
-      - name: Setup Pages
-        if: github.event_name != 'pull_request'
-        uses: actions/configure-pages@v5
-
-      - name: Upload Pages artifact
-        if: github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: rms-web/dist
-
-  deploy:
-    name: Deploy to GitHub Pages
-    if: github.event_name != 'pull_request'
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    needs: build-pages
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4

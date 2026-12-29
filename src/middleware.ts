@@ -2,33 +2,6 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
 export function middleware(req: NextRequest) {
-  const host = (req.headers.get("host") || "").toLowerCase();
-  const pathname = req.nextUrl.pathname;
-  const isAdminHost =
-    host.startsWith("admin.") ||
-    host.endsWith(":3001") ||
-    process.env.APP_SURFACE === "admin";
-
-  // Subdomain / Separate Admin Port Routing:
-  // When accessed via admin.jeevanrestaurant.com, admin.localhost:3000, or port 3001,
-  // serve the dedicated Owner Admin Dashboard Website at root.
-  if (isAdminHost && !pathname.startsWith("/api") && !pathname.startsWith("/_next") && !pathname.startsWith("/images") && !pathname.startsWith("/owner-portal")) {
-    const url = req.nextUrl.clone();
-    url.pathname = pathname === "/" ? "/owner-portal" : `/owner-portal${pathname}`;
-    const rewriteRes = NextResponse.rewrite(url);
-    applySecurityHeaders(rewriteRes, req);
-    return rewriteRes;
-  }
-
-  // Optional strict domain isolation in production so /owner-portal & /admin are 404 on customer domain
-  if (
-    process.env.STRICT_SUBDOMAIN_ISOLATION === "true" &&
-    !isAdminHost &&
-    (pathname.startsWith("/owner-portal") || pathname.startsWith("/admin"))
-  ) {
-    return new NextResponse("Not Found", { status: 404 });
-  }
-
   const res = NextResponse.next();
   applySecurityHeaders(res, req);
   return res;
@@ -50,7 +23,7 @@ function applySecurityHeaders(res: NextResponse, req: NextRequest) {
     );
   }
 
-  // Controlled CORS for API routes (supports Android app & separated domains)
+  // Controlled CORS for API routes
   if (req.nextUrl.pathname.startsWith("/api/")) {
     const origin = req.headers.get("origin") || "";
     const allowedList = (process.env.ALLOWED_CORS_ORIGINS || "")
