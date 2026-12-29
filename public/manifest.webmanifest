@@ -1,0 +1,10 @@
+{
+  "name": "JEEVAN RESTAURANT | जीवन रेस्टॉरंट",
+  "short_name": "Jeevan Resto",
+  "description": "Official bilingual QR Digital Menu & WhatsApp Ordering for Jeevan Restaurant",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#061810",
+  "theme_color": "#0A2419",
+  "orientation": "portrait-primary"
+}

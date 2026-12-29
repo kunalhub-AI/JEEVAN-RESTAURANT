@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-rms-primary: #7c3aed;
+  --color-rms-primary-hover: #6d28d9;
+  --color-rms-secondary: #ec4899;
+  --color-rms-bg: #0b0b12;
+  --color-rms-card: #191925;
+  --color-rms-card-alt: #222233;
+  --color-rms-border: #2c2c40;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --bg-main: #f4f5fa;
+  --bg-card: #ffffff;
+  --bg-card-alt: #eef0f8;
+  --border-subtle: #e2e5f1;
+  --text-main: #111827;
+  --text-muted: #6b7280;
+}
+
+html.dark {
+  --bg-main: #0b0b12;
+  --bg-card: #191925;
+  --bg-card-alt: #222232;
+  --border-subtle: #2d2d42;
+  --text-main: #ffffff;
+  --text-muted: #9ca3af;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.rms-surface {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-main);
+}
+
+.rms-surface-alt {
+  background-color: var(--bg-card-alt);
+  border: 1px solid var(--border-subtle);
+}
+
+.rms-input {
+  background-color: var(--bg-card-alt);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-main);
+  border-radius: 0.75rem;
+  padding: 0.625rem 0.875rem;
+  font-size: 0.875rem;
+  width: 100%;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.rms-input:focus {
+  border-color: #7c3aed;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.22);
+}
+
+.rms-btn-primary {
+  background: linear-gradient(135deg, #7c3aed 0%, #ec4899 100%);
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 0.75rem;
+  transition: filter 0.15s ease, transform 0.1s ease;
+  cursor: pointer;
+}
+
+.rms-btn-primary:hover {
+  filter: brightness(1.08);
+}
+
+.rms-btn-primary:active {
+  transform: scale(0.98);
+}
+
+.rms-muted {
+  color: var(--text-muted);
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}
