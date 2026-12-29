@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { FileDown, FileSpreadsheet, Printer, Check, Trash2, Upload, UserPlus } from "lucide-react";
+import { FileDown, FileSpreadsheet, Printer, Check, Trash2, Upload, UserPlus, Copy } from "lucide-react";
 import { useRms } from "../context/RmsContext";
 import {
   supabase,
@@ -688,7 +688,12 @@ export function ReportsNotificationsSettingsModule({
   const generateAdminInvite = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!inviteEmail.trim() || !session?.user) return;
-    const code = `INV-${Math.random().toString(36).slice(2, 10).toUpperCase()}`;
+    const bytes = new Uint8Array(5);
+    crypto.getRandomValues(bytes);
+    const token = Array.from(bytes, (b) => b.toString(16).padStart(2, "0"))
+      .join("")
+      .toUpperCase();
+    const code = `INV-${token}`;
     const { error } = await supabase.from("admin_invites").insert({
       email: inviteEmail.trim().toLowerCase(),
       invited_by: session.user.id,
@@ -696,7 +701,12 @@ export function ReportsNotificationsSettingsModule({
     });
     if (error) return showToast("error", error.message);
     setInviteEmail("");
-    showToast("success", `Invitation created! Code: ${code}`);
+    try {
+      await navigator.clipboard.writeText(code);
+      showToast("success", `Invitation created & copied: ${code}`);
+    } catch {
+      showToast("success", `Invitation created! Code: ${code}`);
+    }
     refreshAllData();
   };
 
@@ -800,12 +810,33 @@ export function ReportsNotificationsSettingsModule({
             </button>
           </div>
           <div className="space-y-1.5 text-xs pt-2">
+            <p className="text-[11px] rms-muted">
+              Share both the invited email and code below with your co-admin.
+            </p>
             {adminInvites.map((inv) => (
-              <div key={String(inv.id)} className="flex justify-between font-mono">
-                <span>{String(inv.email)}</span>
-                <span className="text-[#EC4899] font-bold">
-                  {String(inv.invite_code)} ({inv.used_at ? "Used" : "Active"})
-                </span>
+              <div
+                key={String(inv.id)}
+                className="flex items-center justify-between gap-2 font-mono rounded-lg rms-surface-alt px-3 py-1.5"
+              >
+                <span className="truncate">{String(inv.email)}</span>
+                <div className="flex items-center gap-2 shrink-0">
+                  <span className={inv.used_at ? "text-gray-400" : "text-[#EC4899] font-bold"}>
+                    {String(inv.invite_code)} ({inv.used_at ? "Used" : "Active"})
+                  </span>
+                  {!inv.used_at && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        navigator.clipboard?.writeText(String(inv.invite_code));
+                        showToast("info", `Copied ${String(inv.invite_code)}`);
+                      }}
+                      title="Copy Invite Code"
+                      className="text-gray-300 hover:text-white cursor-pointer"
+                    >
+                      <Copy className="h-3.5 w-3.5" />
+                    </button>
+                  )}
+                </div>
               </div>
             ))}
           </div>

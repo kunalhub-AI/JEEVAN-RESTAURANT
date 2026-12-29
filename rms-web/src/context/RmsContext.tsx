@@ -27,6 +27,7 @@ interface RmsContextValue {
   isPasswordRecovery: boolean;
   clearPasswordRecovery: () => void;
   setupHasAdmin: boolean;
+  setupLoaded: boolean;
   refreshSetupState: () => Promise<void>;
   theme: "dark" | "light";
   toggleTheme: () => void;
@@ -70,6 +71,7 @@ export function RmsProvider({ children }: { children: React.ReactNode }) {
     typeof window !== "undefined" && window.location.hash.includes("type=recovery")
   );
   const [setupHasAdmin, setSetupHasAdmin] = useState(false);
+  const [setupLoaded, setSetupLoaded] = useState(false);
   const [theme, setTheme] = useState<"dark" | "light">("dark");
 
   const [settings, setSettings] = useState<Record<string, unknown> | null>(null);
@@ -136,12 +138,18 @@ export function RmsProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const refreshSetupState = useCallback(async () => {
-    const { data } = await supabase
-      .from("system_setup_state")
-      .select("has_admin")
-      .eq("id", 1)
-      .maybeSingle();
-    setSetupHasAdmin(Boolean(data?.has_admin));
+    try {
+      const { data, error } = await supabase
+        .from("system_setup_state")
+        .select("has_admin")
+        .eq("id", 1)
+        .maybeSingle();
+      if (!error && data) {
+        setSetupHasAdmin(Boolean(data.has_admin));
+      }
+    } finally {
+      setSetupLoaded(true);
+    }
   }, []);
 
   const loadAdminProfile = useCallback(async (uid: string) => {
@@ -303,6 +311,7 @@ export function RmsProvider({ children }: { children: React.ReactNode }) {
         isPasswordRecovery,
         clearPasswordRecovery,
         setupHasAdmin,
+        setupLoaded,
         refreshSetupState,
         theme,
         toggleTheme,

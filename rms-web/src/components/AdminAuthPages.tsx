@@ -34,6 +34,7 @@ function evaluatePasswordStrength(pw: string): {
 export function AdminAuthPages() {
   const {
     setupHasAdmin,
+    setupLoaded,
     refreshSetupState,
     isPasswordRecovery,
     clearPasswordRecovery,
@@ -42,6 +43,8 @@ export function AdminAuthPages() {
   const [view, setView] = useState<"login" | "signup" | "forgot" | "reset">(
     "login"
   );
+  const [userChoseView, setUserChoseView] = useState(false);
+  const [needsEmailConfirm, setNeedsEmailConfirm] = useState(false);
 
   const [fullName, setFullName] = useState("");
   const [restaurantName, setRestaurantName] = useState("Jeevan Restaurant");
@@ -59,10 +62,11 @@ export function AdminAuthPages() {
   useEffect(() => {
     if (isPasswordRecovery || window.location.hash.includes("type=recovery")) {
       setView("reset");
-    } else if (!setupHasAdmin) {
-      setView("signup");
+      return;
     }
-  }, [setupHasAdmin, isPasswordRecovery]);
+    if (!setupLoaded || userChoseView) return;
+    setView(setupHasAdmin ? "login" : "signup");
+  }, [setupHasAdmin, setupLoaded, isPasswordRecovery, userChoseView]);
 
   const strength = useMemo(() => evaluatePasswordStrength(password), [password]);
 
@@ -71,6 +75,7 @@ export function AdminAuthPages() {
     setBusy(true);
     setErrorMsg("");
     setInfoMsg("");
+    setNeedsEmailConfirm(false);
     setRememberMePreference(rememberMe);
 
     const { data, error } = await supabase.auth.signInWithPassword({
@@ -79,7 +84,19 @@ export function AdminAuthPages() {
     });
 
     if (error) {
-      setErrorMsg(error.message);
+      const msg = error.message || "Unable to sign in.";
+      if (msg.toLowerCase().includes("email not confirmed")) {
+        setNeedsEmailConfirm(true);
+        setErrorMsg(
+          "Your admin email is not verified yet. Open the confirmation link in your inbox, or click Resend Confirmation Email below."
+        );
+      } else if (msg.toLowerCase().includes("invalid login credentials")) {
+        setErrorMsg(
+          "Invalid email or password. Use the exact email & password created during Initial Admin Setup, or click Forgot Password."
+        );
+      } else {
+        setErrorMsg(msg);
+      }
       setBusy(false);
       return;
     }
@@ -102,6 +119,29 @@ export function AdminAuthPages() {
 
     showToast("success", "Signed in to Restaurant Management Console.");
     setBusy(false);
+  };
+
+  const handleResendConfirmation = async () => {
+    if (!email.trim()) {
+      setErrorMsg("Enter your registered admin email address first.");
+      return;
+    }
+    setBusy(true);
+    setErrorMsg("");
+    const { error } = await supabase.auth.resend({
+      type: "signup",
+      email: email.trim().toLowerCase(),
+      options: {
+        emailRedirectTo: `${window.location.origin}${window.location.pathname}`,
+      },
+    });
+    setBusy(false);
+    if (error) {
+      setErrorMsg(error.message);
+    } else {
+      setNeedsEmailConfirm(false);
+      setInfoMsg("Verification email re-sent. Check your inbox and spam folder.");
+    }
   };
 
   const handleSignUp = async (e: React.FormEvent) => {
@@ -134,7 +174,7 @@ export function AdminAuthPages() {
           full_name: fullName.trim(),
           restaurant_name: restaurantName.trim(),
           mobile_number: mobileNumber.trim(),
-          invite_code: inviteCode.trim(),
+          invite_code: inviteCode.trim().toUpperCase(),
         },
       },
     });
@@ -219,13 +259,25 @@ export function AdminAuthPages() {
           <p className="mt-1 text-xs text-gray-400">
             {view === "signup" && !setupHasAdmin
               ? "Configure the primary Restaurant Admin account. Public signup locks automatically afterward."
+              : view === "signup" && setupHasAdmin
+              ? "Only needed for additional co-admins. Already created your account? Click Admin Login below."
               : "Unified Supabase Backend for Website & Android App"}
           </p>
         </div>
 
         {errorMsg && (
-          <div className="mb-4 rounded-xl bg-red-500/15 border border-red-500/40 px-3.5 py-2.5 text-xs text-red-200">
-            {errorMsg}
+          <div className="mb-4 rounded-xl bg-red-500/15 border border-red-500/40 px-3.5 py-2.5 text-xs text-red-200 space-y-2">
+            <div>{errorMsg}</div>
+            {needsEmailConfirm && (
+              <button
+                type="button"
+                disabled={busy}
+                onClick={handleResendConfirmation}
+                className="rounded-lg bg-red-500/30 hover:bg-red-500/45 border border-red-400/50 px-3 py-1.5 font-bold text-white cursor-pointer"
+              >
+                Resend Confirmation Email
+              </button>
+            )}
           </div>
         )}
         {infoMsg && (
@@ -289,6 +341,7 @@ export function AdminAuthPages() {
               <button
                 type="button"
                 onClick={() => {
+                  setUserChoseView(true);
                   setErrorMsg("");
                   setInfoMsg("");
                   setView("forgot");
@@ -313,7 +366,12 @@ export function AdminAuthPages() {
                   First time setting up?{" "}
                   <button
                     type="button"
-                    onClick={() => setView("signup")}
+                    onClick={() => {
+                      setUserChoseView(true);
+                      setErrorMsg("");
+                      setInfoMsg("");
+                      setView("signup");
+                    }}
                     className="font-bold text-[#c4b5fd] hover:underline cursor-pointer"
                   >
                     Complete Initial Admin Setup
@@ -324,7 +382,12 @@ export function AdminAuthPages() {
                   Have an authorized invite code?{" "}
                   <button
                     type="button"
-                    onClick={() => setView("signup")}
+                    onClick={() => {
+                      setUserChoseView(true);
+                      setErrorMsg("");
+                      setInfoMsg("");
+                      setView("signup");
+                    }}
                     className="font-bold text-[#c4b5fd] hover:underline cursor-pointer"
                   >
                     Invited Admin Sign Up
@@ -426,14 +489,23 @@ export function AdminAuthPages() {
               <label className="block text-xs font-semibold text-gray-300 mb-1">
                 Password *
               </label>
-              <input
-                type={showPw ? "text" : "password"}
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="Min 8 chars, upper/lower, number, symbol"
-                className="rms-input"
-              />
+              <div className="relative">
+                <input
+                  type={showPw ? "text" : "password"}
+                  required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Min 8 chars, upper/lower, number, symbol"
+                  className="rms-input !pr-10"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPw((s) => !s)}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white cursor-pointer"
+                >
+                  {showPw ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                </button>
+              </div>
               {/* Password Strength Indicator */}
               {password.length > 0 && (
                 <div className="mt-2 space-y-1">
@@ -484,7 +556,12 @@ export function AdminAuthPages() {
               Already registered?{" "}
               <button
                 type="button"
-                onClick={() => setView("login")}
+                onClick={() => {
+                  setUserChoseView(true);
+                  setErrorMsg("");
+                  setInfoMsg("");
+                  setView("login");
+                }}
                 className="font-bold text-[#c4b5fd] hover:underline cursor-pointer"
               >
                 Admin Login
