@@ -312,9 +312,13 @@ export function MenuAndCategoriesModule({ mode }: { mode: "menu" | "categories" 
               className="rms-surface rounded-2xl overflow-hidden flex flex-col justify-between"
             >
               <div className="relative h-40 bg-[#222232] flex items-center justify-center overflow-hidden">
-                {m.image_url ? (
+                {m.image_url || m.display_image_path ? (
                   <img
-                    src={String(m.image_url)}
+                    src={
+                      m.image_url
+                        ? String(m.image_url)
+                        : `${import.meta.env.VITE_SITE_URL || "http://localhost:3000"}${String(m.display_image_path)}`
+                    }
                     alt={String(m.name)}
                     className="h-full w-full object-cover"
                   />

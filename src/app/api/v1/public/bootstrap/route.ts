@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getDb } from "@/server/db";
+import { getMenuOverlay } from "@/server/supabase";
 
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);
@@ -21,6 +22,8 @@ export async function GET(req: Request) {
     .prepare("SELECT * FROM products ORDER BY sort_order ASC")
     .all() as Array<Record<string, unknown>>;
 
+  const overlay = await getMenuOverlay();
+
   const categories = catRows.map((c) => ({
     id: String(c.id),
     en: String(c.en),
@@ -30,25 +33,32 @@ export async function GET(req: Request) {
     featured: Boolean(c.featured),
     items: prodRows
       .filter((p) => p.category_id === c.id)
-      .map((p) => ({
+      .map((p) => {
+        // Live price / availability / photo managed from the Supabase admin dashboard
+        const live = overlay?.get(String(p.id));
+        const price = live ? live.price : p.price === null ? null : Number(p.price);
+        return {
         id: String(p.id),
         productCode: String(p.product_code),
         en: String(p.en),
         mr: String(p.mr),
-        price: p.price === null ? null : Number(p.price),
-        priceDisplay: String(p.price_display),
+        price,
+        priceDisplay: live ? live.priceDisplay : String(p.price_display),
         portion: (p.portion as "FULL" | "HALF" | undefined) || undefined,
         dietary: p.dietary === "NON_VEG" ? "non-veg" : "veg",
-        available: Boolean(p.available) && Number(p.stock_qty) > 0,
+        available:
+          (live ? live.available : Boolean(p.available)) && Number(p.stock_qty) > 0,
         stockQty: Number(p.stock_qty),
         customImage:
+          live?.imageUrl ||
           (p.image_url as string | null) ||
           (p.display_image_url as string | null) ||
           undefined,
         customDescriptionEn: (p.description_en as string) || undefined,
         customDescriptionMr: (p.description_mr as string) || undefined,
         variants: JSON.parse(String(p.variants_json || "[]")),
-      })),
+        };
+      }),
   }));
 
   const activeOffers = db

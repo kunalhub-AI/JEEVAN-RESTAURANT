@@ -10,6 +10,7 @@ import {
   verifyCsrf,
   writeAuditLog,
 } from "@/server/security";
+import { getMenuOverlay, mirrorOrderToSupabase } from "@/server/supabase";
 
 export async function GET() {
   // Check Owner first, then Customer. Strict IDOR boundary: Customers ONLY see their own orders.
@@ -187,6 +188,7 @@ export async function POST(req: Request) {
       : "PAY_AT_COUNTER";
 
     // Server-side transactional calculation & inventory deduction
+    const overlay = await getMenuOverlay();
     const createdOrder = withTransaction((txDb) => {
       const getProd = txDb.prepare("SELECT * FROM products WHERE id = ?");
       const updateStock = txDb.prepare(
@@ -225,12 +227,20 @@ export async function POST(req: Request) {
         if (!prod.available) {
           throw new Error(`${prod.en} is currently unavailable.`);
         }
+        const live = overlay?.get(pid);
+        if (live && !live.available) {
+          throw new Error(`${prod.en} is currently unavailable.`);
+        }
         const currentStock = Number(prod.stock_qty);
         if (currentStock < qty) {
           throw new Error(`Insufficient stock for ${prod.en} (available: ${currentStock}).`);
         }
 
-        const unitPrice = prod.price === null ? null : Number(prod.price);
+        const unitPrice = live
+          ? live.price
+          : prod.price === null
+          ? null
+          : Number(prod.price);
         if (unitPrice === null) {
           hasMrpItems = true;
         }
@@ -254,7 +264,7 @@ export async function POST(req: Request) {
           en: String(prod.en),
           mr: String(prod.mr),
           price: unitPrice,
-          priceDisplay: String(prod.price_display),
+          priceDisplay: live ? live.priceDisplay : String(prod.price_display),
           quantity: qty,
           lineTotal,
           variant: sanitizeText(line?.variant, 40),
@@ -403,6 +413,30 @@ export async function POST(req: Request) {
         createdAt: now,
       };
     });
+
+    // Mirror website orders to Supabase so the admin dashboard / Android app see them.
+    // Never blocks or fails the customer's order.
+    if (source !== "POS") {
+      const mirror = await mirrorOrderToSupabase({
+        externalRef: createdOrder.id,
+        orderNumber: createdOrder.orderNumber,
+        customerName,
+        customerPhone,
+        orderType,
+        tableNumber,
+        notes,
+        paymentMethod,
+        couponCode,
+        discountAmount: createdOrder.discountAmount,
+        items: createdOrder.items.map((i) => ({
+          productId: i.productId,
+          quantity: i.quantity,
+        })),
+      });
+      if (!mirror.ok && mirror.error !== "not configured") {
+        console.error("[supabase] order mirror failed:", mirror.error);
+      }
+    }
 
     writeAuditLog({
       actorUserId,
