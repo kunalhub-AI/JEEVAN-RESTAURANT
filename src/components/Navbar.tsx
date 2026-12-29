@@ -11,7 +11,6 @@ import {
   X,
   Sun,
   Moon,
-  User,
 } from "lucide-react";
 import { useApp } from "@/context/AppContext";
 import { JeevanLogo } from "./JeevanLogo";
@@ -24,7 +23,6 @@ export function Navbar() {
     toggleTheme,
     totalItems,
     restaurant,
-    customer,
     validatedTable,
     setIsCartOpen,
     setIsQrOpen,
@@ -148,21 +146,6 @@ export function Navbar() {
             )}
           </button>
 
-          {/* Customer Account / Login */}
-          <Link
-            href={customer ? "/account" : "/login"}
-            className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-gold-500/35 bg-forest-900/75 px-3 py-1.5 text-xs font-semibold text-gold-300 hover:bg-gold-500 hover:text-forest-950 transition-all"
-          >
-            <User className="h-3.5 w-3.5" />
-            <span className="max-w-[90px] truncate">
-              {customer
-                ? customer.name.split(" ")[0]
-                : lang === "en"
-                ? "Sign In"
-                : "लॉगिन"}
-            </span>
-          </Link>
-
           {/* QR Quick Open */}
           <button
             type="button"
@@ -233,22 +216,11 @@ export function Navbar() {
               </Link>
             ))}
             <Link
-              href={customer ? "/account" : "/login"}
-              onClick={() => setMobileNavOpen(false)}
-              className="rounded-xl px-3.5 py-2.5 text-xs font-semibold text-gold-300 bg-forest-900/80"
-            >
-              {customer
-                ? `${lang === "en" ? "My Account" : "माझे खाते"} (${customer.name.split(" ")[0]})`
-                : lang === "en"
-                ? "Customer Login"
-                : "ग्राहक लॉगिन"}
-            </Link>
-            <Link
               href="/orders"
               onClick={() => setMobileNavOpen(false)}
               className="rounded-xl px-3.5 py-2.5 text-xs font-semibold text-gold-300 bg-forest-900/80"
             >
-              {lang === "en" ? "My Orders" : "माझ्या ऑर्डर्स"}
+              {lang === "en" ? "Track Order" : "ऑर्डर ट्रॅक"}
             </Link>
           </div>
           <div className="mt-3 pt-3 border-t border-gold-500/20 flex items-center gap-2">

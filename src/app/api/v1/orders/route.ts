@@ -89,20 +89,20 @@ export async function POST(req: Request) {
       actorUserId = ownerSession.userId;
       actorRole = "OWNER";
     } else if (source === "ONLINE") {
-      if (!custSession) {
-        return NextResponse.json(
-          { error: "Please sign in as a customer to place an online order." },
-          { status: 401 }
-        );
+      if (custSession) {
+        if (!verifyCsrf(req, custSession)) {
+          return NextResponse.json(
+            { error: "Invalid CSRF token. Refresh and try again." },
+            { status: 403 }
+          );
+        }
+        actorUserId = custSession.userId;
+        actorRole = "CUSTOMER";
+      } else {
+        // Direct guest checkout (no customer login required; protected by rate limit & server-side pricing)
+        actorUserId = null;
+        actorRole = "ANONYMOUS";
       }
-      if (!verifyCsrf(req, custSession)) {
-        return NextResponse.json(
-          { error: "Invalid CSRF token. Refresh and try again." },
-          { status: 403 }
-        );
-      }
-      actorUserId = custSession.userId;
-      actorRole = "CUSTOMER";
     } else if (source === "QR_TABLE") {
       // Validate QR Table Token on backend!
       const qrToken = typeof body?.qrToken === "string" ? body.qrToken.trim() : "";

@@ -134,28 +134,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [hydrated, setHydrated] = useState(false);
 
   const refreshCustomer = useCallback(async () => {
-    try {
-      const res = await fetch("/api/v1/customer/auth", { cache: "no-store" });
-      if (!res.ok) return;
-      const data = await res.json();
-      if (data?.authenticated && data?.customer) {
-        setCustomer(data.customer);
-        setCustomerCsrf(data.csrfToken || "");
-      } else {
-        setCustomer(null);
-        setCustomerCsrf("");
-      }
-    } catch {}
+    setCustomer(null);
+    setCustomerCsrf("");
   }, []);
 
   const logoutCustomer = useCallback(async () => {
-    try {
-      await fetch("/api/v1/customer/auth", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "logout" }),
-      });
-    } catch {}
     setCustomer(null);
     setCustomerCsrf("");
   }, []);

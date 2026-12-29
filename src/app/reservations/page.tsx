@@ -220,7 +220,7 @@ export default function ReservationsPage() {
               </h3>
               {!customer ? (
                 <p className="text-xs text-cream-200/75">
-                  Sign in to view all your upcoming and past table reservations in one place.
+                  No login required. Submit the form and our team will confirm your table directly by phone.
                 </p>
               ) : myReservations.length === 0 ? (
                 <p className="text-xs text-cream-200/75">

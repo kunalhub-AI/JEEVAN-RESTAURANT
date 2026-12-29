@@ -3,7 +3,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ShieldCheck, CreditCard, Lock, MessageCircle } from "lucide-react";
+import { ShieldCheck, CreditCard, MessageCircle } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { ContactSection } from "@/components/ContactSection";
 import { useApp } from "@/context/AppContext";
@@ -64,8 +64,6 @@ export default function CheckoutPage() {
       setOrderType("DINE_IN");
     }
   }, [customer, validatedTable]);
-
-  const canCheckoutWithoutLogin = Boolean(validatedTable);
 
   const handlePlaceOrder = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -134,30 +132,6 @@ export default function CheckoutPage() {
             >
               Go to Menu
             </Link>
-          </div>
-        ) : !customer && !canCheckoutWithoutLogin ? (
-          <div className="rounded-3xl border border-gold-500/35 bg-white dark:bg-charcoal-900 p-8 sm:p-10 text-center max-w-lg mx-auto shadow-lg">
-            <Lock className="mx-auto h-10 w-10 text-gold-600 mb-3" />
-            <h2 className="font-serif text-2xl font-bold text-forest-900 dark:text-cream-50">
-              Customer Sign-In Required for Online Checkout
-            </h2>
-            <p className="mt-2 text-xs text-[#5a6b60] dark:text-cream-200/75 leading-relaxed">
-              Sign in or create a customer account to place a tracked online order, save your order history, and receive real-time kitchen updates.
-            </p>
-            <div className="mt-6 flex flex-wrap justify-center gap-3">
-              <Link
-                href="/login?next=/checkout"
-                className="rounded-full bg-forest-900 dark:bg-gold-500 px-6 py-3 text-xs font-bold text-gold-300 dark:text-forest-950"
-              >
-                Sign In to Checkout
-              </Link>
-              <Link
-                href="/register"
-                className="rounded-full border border-forest-900/30 dark:border-gold-500/40 px-6 py-3 text-xs font-bold text-forest-900 dark:text-gold-300"
-              >
-                Create Account
-              </Link>
-            </div>
           </div>
         ) : (
           <form
